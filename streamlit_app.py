@@ -13,4 +13,4 @@ pages = [
     st.Page("app_pages/about_model.py", title="על המודל", icon="📊"),
     st.Page("app_pages/history.py", title="היסטוריה", icon="🕘"),
 ]
-st.navigation(pages).run()
+st.navigation(pages, position="top").run()  # תפריט עליון: מתאים גם לטלפון

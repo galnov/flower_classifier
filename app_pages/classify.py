@@ -11,8 +11,7 @@ classifier = require_model()
 history = PredictionHistory()
 
 # ---------- קלט ----------
-with st.sidebar:
-    st.markdown("### הגדרות")
+with st.expander("⚙️ הגדרות"):
     threshold = st.slider(
         "סף ביטחון", 0.0, 1.0, DEFAULT_CONFIDENCE_THRESHOLD, 0.05,
         help="אם ההסתברות הגבוהה ביותר נמוכה מהסף, החיזוי יסומן כלא בטוח",
@@ -52,7 +51,7 @@ if st.session_state.get("last_image_id") != image_id:
 # ---------- פלט ----------
 col_img, col_result = st.columns([1, 1], gap="large")
 with col_img:
-    st.image(ImageOps.exif_transpose(image), caption="התמונה שהתקבלה", width=420)
+    st.image(ImageOps.exif_transpose(image), caption="התמונה שהתקבלה", width=300)
 
 with col_result:
     st.metric("החיזוי", top.display, f"{top.probability:.1%} ביטחון", delta_color="off", delta_arrow="off")
